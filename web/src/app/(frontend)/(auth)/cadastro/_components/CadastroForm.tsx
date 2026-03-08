@@ -74,8 +74,8 @@ function CadastroForm() {
   return ( 
     <div className="flex items-center justify-center">
       <div className="pt-6 mb-12 px-2">
-        <h2 className="font-bold text-[40px] text-center leading-12">Aprenda se divertindo!</h2>
-        <p className="text-gray-500 pt-1 mb-8">Lições, exercícios, simulações e muita interatividade customizados <b>da forma que você preferir</b></p>
+        <h2 className="font-bold text-[40px] text-center leading-12">Pokemons de todos os tipos!</h2>
+        <p className="text-gray-500 pt-1 mb-8">Criados com ao ar livre, em condições naturais e <b>com muito amor</b></p>
         
         <GoogleAuthButton disabled={loading} text="Cadastro com Google" />
 
@@ -89,7 +89,7 @@ function CadastroForm() {
           <div className="flex flex-col gap-4">
             <ValidatedInput
               title="Nome"
-              placeholder="Vagalume da Silva"
+              placeholder="Fulano de tal"
               name="name"
               type="text"
               value={name}
@@ -101,7 +101,7 @@ function CadastroForm() {
             ><RequiredTag/></ValidatedInput>
             <ValidatedInput
               title="E-mail"
-              placeholder="exemplo@noctiluz.com.br"
+              placeholder="exemplo@pokeloja.com.br"
               name="email"
               type="email"
               value={email}

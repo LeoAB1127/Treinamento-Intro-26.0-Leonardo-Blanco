@@ -6,17 +6,17 @@
 @theme {
   --font-rubik: var(--font-rubik);
 
-  --color-pink-50: #FDF7FB;
-  --color-pink-100: #EED8E5;
-  --color-pink-200: #EDB6D6;
-  --color-pink-300: #E98BC2;
-  --color-pink-400: #E55DB1;
-  --color-pink-500: #E91695;
-  --color-pink-600: hsl(321, 65%, 40%);
-  --color-pink-700: #6E1C53;
-  --color-pink-800: #431931;
-  --color-pink-900: hsl(321, 30%, 11%);
-  --color-pink-950: #12080E;
+  --color-pink-50: #FEF8F0;
+  --color-pink-100: #FEE5D9;
+  --color-pink-200: #FFCCB3;
+  --color-pink-300: #FFB399;
+  --color-pink-400: #FF8C3D;
+  --color-pink-500: #FF0000;
+  --color-pink-600: #E53935;
+  --color-pink-700: #C62828;
+  --color-pink-800: #AD1457;
+  --color-pink-900: #6A0572;
+  --color-pink-950: #003DA5;
 }
 
 body {
@@ -51,7 +51,7 @@ body {
 }
 
 @utility login-background {
-  background: linear-gradient(180deg, var(--color-pink-800) 10%, var(--color-pink-400));
+  background: linear-gradient(180deg, var(--color-pink-300) 10%, var(--color-pink-50));
 }
 
 @utility login-button {

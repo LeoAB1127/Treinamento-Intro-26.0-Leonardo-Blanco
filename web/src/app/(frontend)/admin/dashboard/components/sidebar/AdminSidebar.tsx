@@ -6,7 +6,7 @@ import AdminMenuList from "./AdminMenu";
 export function AdminSidebar() {
   return (
     <Sidebar>
-      <SidebarContent className="bg-pink-950 text-pink-50 pt-12">
+      <SidebarContent className="bg-red-900 text-pink-50 pt-12">
         <div className="flex flex-col gap-6 px-7 mb-6">
           <div className="flex items-center gap-5">
             <Noctiluz className="w-12" />

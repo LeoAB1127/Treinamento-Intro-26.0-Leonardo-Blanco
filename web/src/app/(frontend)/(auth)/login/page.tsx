@@ -1,4 +1,4 @@
-import Noctiluz from '@/components/svgs/noctiluz.svg'
+import Noctiluz from '@/components/svgs/pokeball-pokemon.svg'
 import LoginForm from './_components/LoginForm';
 
 function LoginPage() {
@@ -8,10 +8,10 @@ function LoginPage() {
         <LoginForm />
       </div>
 
-      <div className="login-background h-full w-[45%] flex flex-col items-center py-32">
-        <div className="text-pink-500 flex gap-4">
-          <Noctiluz className="w-[115px]" />
-          <h1 className='font-bold text-[64px]'>noctiluz</h1>
+      <div className="login-background h-full w-[45%] flex flex-col items-center justify-center py-32">
+        <div className="text-pink-500 flex flex-col items-center justify-center gap-2">
+          <Noctiluz className="w-24 h-24" />
+          <h1 className='font-bold text-[48px]'>PokeLoja</h1>
         </div>
       </div>
     </main>

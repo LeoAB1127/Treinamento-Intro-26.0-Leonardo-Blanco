@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useCart } from './CurrentShoppingCart';
 
 export default function CartButton() {
-  const { items, getTotalItems, getTotalPrice } = useCart();
+  const { items, getTotalItems, getTotalPrice, updateQuantity, removeFromCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
 
   const totalItems = getTotalItems();
@@ -68,9 +68,21 @@ export default function CartButton() {
                         <h4 className="font-medium text-gray-800 text-sm">
                           {item.nome}
                         </h4>
-                        <p className="text-gray-600 text-xs">
-                          R$ {item.preco.toFixed(2)} × {item.quantity}
-                        </p>
+                        <div className="flex items-center gap-2 text-gray-600 text-xs">
+                          <button
+                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            className="w-5 h-5 flex items-center justify-center bg-gray-200 rounded"
+                          >
+                            –
+                          </button>
+                          <span>{item.quantity}</span>
+                          <button
+                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            className="w-5 h-5 flex items-center justify-center bg-gray-200 rounded"
+                          >
+                            +
+                          </button>
+                        </div>
                       </div>
                       <span className="font-semibold text-gray-800">
                         R$ {(item.preco * item.quantity).toFixed(2)}

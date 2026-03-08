@@ -1,7 +1,7 @@
 import LandingPagesNav from "@/components/base/nav/InitialNav";
 import { headers } from "next/headers";
 import { auth } from "@/auth";
-import ProductCard from "@/components/ui/ProductCard";
+import ProductList from "./ProductList";
 import { getAllProdutos } from "@/app/(backend)/services/produtos";
 
 export default async function Home() {
@@ -36,11 +36,7 @@ export default async function Home() {
           <p className="text-center text-gray-600 mb-12">Confira nosso catálogo abaixo</p>
 
           {produtos.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {produtos.map((produto: any) => (
-                <ProductCard key={produto.id} produto={produto} />
-              ))}
-            </div>
+            <ProductList produtos={produtos} />
           ) : (
             <div className="text-center py-16">
               <p className="text-gray-600 text-lg">Nenhum produto disponível no momento.</p>

@@ -56,7 +56,7 @@ export default function ProductCard({ produto }: { produto: Produto }) {
           {/* Preço e Estoque */}
           <div className="mt-4 flex items-center justify-between">
             <span className="text-2xl font-bold text-pink-500">
-              R$ {produto.preco.toFixed(2)}
+              R$ {produto.preco.toFixed(0)}
             </span>
             <span className={`text-sm font-semibold px-3 py-1 rounded-full ${
               emEstoque

@@ -1,8 +1,8 @@
 import LandingPagesNav from "@/components/base/nav/InitialNav";
-import Embarcar from "./_components/Embarcar";
 import { headers } from "next/headers";
 import { auth } from "@/auth";
-import CarouselExample from "./_components/CarouselExample";
+import ProductList from "./ProductList";
+import { getAllProdutos } from "@/app/(backend)/services/produtos";
 
 export default async function Home() {
   const session = await auth.api.getSession({
@@ -11,21 +11,56 @@ export default async function Home() {
   
   const isLogged = !!session?.user;
 
+  let produtos = [];
+  try {
+    produtos = await getAllProdutos();
+  } catch (error) {
+    console.error('Erro ao carregar produtos:', error);
+  }
+
   return (
-    <div className="min-h-screen">
-      <LandingPagesNav isLogged={isLogged} />
+    <div className="min-h-screen bg-gray-50">
+      <LandingPagesNav />
       
-      <main className="h-[70vh] w-full pt-20 pb-16 flex flex-col items-center justify-center text-center">
-        <h1 className="font-bold text-5xl text-pink-800">Página de Exemplo</h1>
-        <p className="pt-4 text-xl">Comece a editar seu site em <em className="text-pink-400">/app/(frontend)/(landing-pages)/page.tsx</em></p>
+      {/* Introdução da Loja */}
+      <section className="w-full py-8 px-8 bg-gradient-to-r from-pink-500 to-pink-600 text-white text-center">
+        <h1 className="font-bold text-3xl mb-4">Bem-vindo à Nossa Loja</h1>
+        <p className="text-lg opacity-90">Escolha o Pokémon que melhor combina com você!</p>
+      </section>
+
+      {/* Main */}
+      <main className="max-w-7xl mx-auto px-8 py-16">
+        {/* Produtos */}
+        <section>
+          <h2 className="font-bold text-4xl text-center mb-2 text-gray-800">Nossos Pokémon</h2>
+          <p className="text-center text-gray-600 mb-12">Confira nosso catálogo abaixo</p>
+
+          {produtos.length > 0 ? (
+            <ProductList produtos={produtos} />
+          ) : (
+            <div className="text-center py-16">
+              <p className="text-gray-600 text-lg">Nenhum produto disponível no momento.</p>
+              <p className="text-gray-500 text-sm mt-2">Volte em breve para conferir nossas novidades!</p>
+            </div>
+          )}
+        </section>
+
+        {/* Cadastro */}
+        {!isLogged && (
+          <section className="mt-20 bg-pink-50 rounded-lg p-12 text-center">
+            <h3 className="font-bold text-3xl text-gray-800 mb-4">Pronto para começar?</h3>
+            <p className="text-gray-600 mb-8 text-lg">Faça seu cadastro e aproveite todas as nossas ofertas!</p>
+            <div className="flex gap-4 justify-center">
+              <a href="/login" className="bg-pink-500 text-white px-8 py-3 rounded-md font-semibold hover:bg-pink-600 transition-colors">
+                Entrar
+              </a>
+              <a href="/cadastro" className="border-2 border-pink-500 text-pink-500 px-8 py-3 rounded-md font-semibold hover:bg-pink-50 transition-colors">
+                Cadastrar
+              </a>
+            </div>
+          </section>
+        )}
       </main>
-
-      <div className="w-full flex items-center justify-center">
-        <Embarcar isLogged={isLogged} />
-      </div>
-
-      <p className="text-center pt-8">um carousel de exemplo :)</p>
-      <CarouselExample />
     </div>
   );
 }

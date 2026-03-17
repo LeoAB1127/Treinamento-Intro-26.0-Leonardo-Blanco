@@ -50,7 +50,7 @@ function LoginForm() {
       <form className="mt-6" onSubmit={handleSubmit}>
         <ValidatedInput 
           title="E-mail"
-          placeholder="exemplo@noctiluz.com.br"
+          placeholder="exemplo@pokeloja.com.br"
           name="email"
           type="email"
           value={email}

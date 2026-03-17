@@ -53,6 +53,21 @@ model Licao {
 }
 // modelos de exemplo acima (pode deletar)
 
+model Produto {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  nome        String
+  descricao   String
+  preco       Float
+  estoque     Int      @default(0)
+  imagem      String?
+  slug        String   @unique
+  ativo       Boolean  @default(true)
+  criadoEm    DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("produtos")
+}
+
 model User {
   // nao mexer entre aqui >
   id            String    @id @map("_id") // o id do user deve ser assim por causa do better auth

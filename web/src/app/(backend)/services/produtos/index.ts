@@ -1,18 +1,31 @@
 import prisma from '../db';
 
-export async function getAllProdutos() {
+export async function getAllProdutos(tipoSlug?: string) { // 1. Adicionamos o parâmetro aqui
   try {
     const produtos = await prisma.produto.findMany({
       where: {
-        ativo: true
+        ativo: true,
+        // 2. O filtro de tipo precisa estar DENTRO do where
+        ...(tipoSlug ? {
+          tipos: {
+            some: {
+              slug: tipoSlug
+            }
+          }
+        } : {})
       },
       orderBy: {
         nome: 'asc'
+      },
+      // 3. O include fica no mesmo nível do where e orderBy
+      include: {
+        tipos: true
       }
-    })
-    return produtos
+    });
+
+    return produtos; // 4. Return limpo
   } catch (error) {
-    throw new Error(String(error) || 'Falha ao buscar produtos')
+    throw new Error(String(error) || 'Falha ao buscar produtos');
   }
 }
 

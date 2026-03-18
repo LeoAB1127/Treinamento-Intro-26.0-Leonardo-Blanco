@@ -14,45 +14,6 @@ enum Role {
   SUPER_ADMIN
 }
 
-// modelos de exemplo abaixo (pode deletar)
-model Curso {
-  id        String @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  descricao String
-  slug      String @unique
-
-  materiasRelacionadas CursoMateriaRelacionada[]
-}
-
-model CursoMateriaRelacionada {
-  id        String @id @default(auto()) @map("_id") @db.ObjectId
-
-  curso   Curso  @relation(fields: [cursoId], references: [id])
-  cursoId String
-
-  materia   Materia @relation(fields: [materiaId], references: [id])
-  materiaId String
-
-  @@unique([cursoId, materiaId])
-}
-
-model Materia {
-  id                 String                    @id @default(uuid()) @map("_id")
-  name               String
-  descricao          String
-  cor                String
-  slug               String                    @unique
-  cursosRelacionados CursoMateriaRelacionada[]
-}
-
-model Licao {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId // id base do mongodb, + perfomance
-  name      String
-  descricao String
-  archived  Boolean? @default(false)
-}
-// modelos de exemplo acima (pode deletar)
-
 model Produto {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
   nome        String
@@ -64,6 +25,9 @@ model Produto {
   ativo       Boolean  @default(true)
   criadoEm    DateTime @default(now())
   atualizadoEm DateTime @updatedAt
+
+  tipoIds String[] @db.ObjectId
+  tipos Tipo[] @relation(fields:[tipoIds], references:[id])
 
   @@map("produtos")
 }
@@ -81,14 +45,43 @@ model User {
   accounts      Account[]
   role          Role      @default(USER)
   // < e aqui
-
+  compras       Compra[]  //liga o usuário às compras
 
 
   @@map("user")
 }
 
+model Compra {
+  id           String       @id @default(auto()) @map("_id") @db.ObjectId
+  usuarioId    String     
+  usuario      User         @relation(fields: [usuarioId], references: [id])
+  
+  itens        ItemCompra[] // Lista de produtos comprados
+  totalCompra  Float        // Preço total pré-calculado
+  status       String       @default("pendente") // pendente, pago, cancelado
+  
+  criadoEm     DateTime     @default(now())
 
+  @@map("compras")
+}
+//Tipo Auxiliar enbutido no mongoDB
+type ItemCompra {
+  produtoId String @db.ObjectId
+  nome      String
+  quantidade Int
+  precoUnitario Float //o preço do momento da compra
+}
 
+model Tipo{
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  nome       String    @unique // Ex: "Fogo", "Água", "Elétrico"
+  slug       String    @unique // Ex: "fogo", "agua", "eletrico"
+  cor        String?          //para usar no CSS (ex: "#F08030")
+  
+  // Relacionamento inverso
+  produtoIds String[]  @db.ObjectId
+  produtos   Produto[] @relation(fields: [produtoIds], references: [id])
+}
 
 
 // evitar mexer daqui pra baixo
